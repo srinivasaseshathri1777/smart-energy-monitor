@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Energy Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js for power usage graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>Smart Energy Monitor</h1>
+          <p class="subtitle">Simulation-Based Power Dashboard</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-dot" id="statusDot" title="Server status"></div>
+        <span id="statusText" class="status-text">Connecting...</span>
+        <button class="btn-refresh" onclick="refreshAll()">
+          <span id="refreshIcon">↻</span> Refresh
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SUMMARY CARDS ==================== -->
+  <main class="container">
+    <section class="summary-grid">
+      <!-- Total Records -->
+      <div class="card card--blue">
+        <div class="card-icon">📋</div>
+        <div class="card-body">
+          <p class="card-label">Total Records</p>
+          <h2 class="card-value" id="totalRecords">—</h2>
+        </div>
+      </div>
+
+      <!-- Total Energy -->
+      <div class="card card--green">
+        <div class="card-icon">🔋</div>
+        <div class="card-body">
+          <p class="card-label">Total Energy</p>
+          <h2 class="card-value" id="totalEnergy">—</h2>
+          <p class="card-unit">kWh</p>
+        </div>
+      </div>
+
+      <!-- Total Cost -->
+      <div class="card card--orange">
+        <div class="card-icon">💰</div>
+        <div class="card-body">
+          <p class="card-label">Total Cost</p>
+          <h2 class="card-value" id="totalCost">—</h2>
+          <p class="card-unit">₹ (@ ₹8/kWh)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHART ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Power Usage — Last 30 Readings</h3>
+        <span class="badge" id="liveTag">LIVE</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="powerChart"></canvas>
+      </div>
+    </section>
+
+    <!-- ==================== DATA TABLE ==================== -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Appliance Activity Log</h3>
+        <span id="recordCount" class="record-count"></span>
+      </div>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Appliance</th>
+              <th>Power (W)</th>
+              <th>Timestamp</th>
+              <th>Energy (Wh)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr>
+              <td colspan="5" class="empty-state">Loading data...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      Smart Energy Monitor &nbsp;|&nbsp; C++ Backend + SQLite + Crow
+      &nbsp;|&nbsp; Auto-refresh every 5s
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
